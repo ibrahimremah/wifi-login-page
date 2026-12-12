@@ -629,8 +629,8 @@
           const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
           const passwordHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
           const demoAccounts = {
-            ibrahim: { passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", role: "admin" },
-            selim: { passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", role: "wifi" }
+            ibrahim: { passwordHash: "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225", role: "admin" },
+            selim: { passwordHash: "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225", role: "wifi" }
           };
           const account = demoAccounts[username];
           if (account && passwordHash === account.passwordHash) {
@@ -706,7 +706,7 @@
         try {
           const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
           const passwordHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-          if (currentDemoRole !== "admin" || username !== "ibrahim" || passwordHash !== "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92") {
+          if (currentDemoRole !== "admin" || username !== "ibrahim" || passwordHash !== "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225") {
             error.textContent = "Administrator sign-in failed. Check your credentials or account permissions.";
             error.classList.remove("hidden");
             return;
